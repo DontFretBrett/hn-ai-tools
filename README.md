@@ -2,9 +2,9 @@
 
 A static, searchable index of AI tools that Hacker News commenters keep recommending. Inspired by [Karpathy’s HackerTube](https://hackertube.org/). No frontend dependencies, build step, external fonts, paid APIs, or credentials.
 
-Live: **https://hnaitools.dev**. Data comes from [open-index/hacker-news on Hugging Face](https://huggingface.co/datasets/open-index/hacker-news).
+Live: **https://hnaitools.dev**. Data comes from [open-index/hacker-news](https://huggingface.co/datasets/open-index/hacker-news) through 2026-08-21 and [adhikasp/hackernews](https://huggingface.co/datasets/adhikasp/hackernews) from 2026-08-22 onward.
 
-To rebuild after installing the dependencies below, run `bash scripts/download_hf.sh`, then `.venv/bin/python scripts/build.py`. The archive download is large; wait for it to finish for complete coverage. The committed `web/` directory is ready to deploy as static files without a build command.
+To rebuild after installing the dependencies below, run `bash scripts/download_hf.sh`, then `.venv/bin/python scripts/build.py`. The download script fetches both Hugging Face archives, converts `adhikasp/hackernews` timestamps from UTC+7 to UTC, and writes monthly files for the build. The archive download is large; wait for it to finish for complete coverage. Set `HN_END_DATE=YYYY-MM-DD` to change the inclusive UTC end date (default `2026-12-18`). The committed `web/` directory is ready to deploy as static files without a build command.
 
 ## Setup
 
@@ -16,7 +16,7 @@ UV_CACHE_DIR="$PWD/.uv-cache" uv pip install --python .venv/bin/python --only-bi
 .venv/bin/python scripts/build.py
 ```
 
-The build reads existing `data/raw/YYYY-MM.parquet` files. It **never downloads the archive**. The separately supplied `scripts/download_hf.sh` and `logs/download.log` belong to the ongoing download. Files ending in `.parquet.part` are ignored. A corrupt complete file is reported and skipped; a later run retries it. A build with no readable months fails without replacing existing site data.
+The build reads existing `data/raw/YYYY-MM.parquet` files. It **never downloads the archive**. `scripts/download_hf.sh` stores the original monthly files under `data/raw/open-index/` and `data/raw/adhikasp/`, then runs `scripts/ingest_hn.py` to write the normalized `data/raw/YYYY-MM.parquet` inputs. Files ending in `.parquet.part` are ignored. A corrupt complete file is reported and skipped; a later run retries it. A build with no readable months fails without replacing existing site data.
 
 ## Serve
 
@@ -51,7 +51,7 @@ The optional Algolia script samples comments containing `github.com` between Sep
 
 ## Data and extraction
 
-Source: [open-index/hacker-news on Hugging Face](https://huggingface.co/datasets/open-index/hacker-news), under [Open Data Commons Attribution License 1.0](https://opendatacommons.org/licenses/by/1-0/), originally from [Hacker News](https://news.ycombinator.com/). The site attributes the dataset, source, license, inspiration, and individual comment excerpts. This is an independent project, not affiliated with Y Combinator.
+Sources: [open-index/hacker-news](https://huggingface.co/datasets/open-index/hacker-news) through 2026-08-21, and [adhikasp/hackernews](https://huggingface.co/datasets/adhikasp/hackernews) from 2026-08-22 onward. Both are published under the [Open Data Commons Attribution License](https://opendatacommons.org/licenses/by/1-0/) (open-index: ODC-By 1.0; adhikasp: ODC-By) and originate from [Hacker News](https://news.ycombinator.com/). `adhikasp/hackernews` stores naive UTC+7 timestamps, boolean `deleted`/`dead` flags, and string item types; ingest subtracts seven hours, casts flags to integers, and keeps open-index rows on overlapping comment IDs. The site attributes the datasets, source, license, inspiration, and individual comment excerpts. This is an independent project, not affiliated with Y Combinator.
 
 The actual parquet schema uses numeric item types (`1` story, `2` comment). DuckDB counts **all comments**, then filters in SQL to live, non-deleted comments whose text contains `href` or `http`. It streams batches of 4,096 rows; no pandas or whole-file materialization. SQL uses UTC dates. HTML parsing handles entity-escaped `href` values, fully escaped anchor tags, plain text, and bare HTTP(S) URLs. Links and text are cached in gzip JSONL per month, independent of ranking rules.
 
@@ -86,6 +86,8 @@ Descriptions use the curated catalog first, cached public GitHub descriptions se
 
 ```text
 scripts/build.py          CLI, aggregation, scoring, optional GitHub metadata
+scripts/download_hf.sh    download both Hugging Face archives and normalize months
+scripts/ingest_hn.py      UTC conversion, August 22 cutoff, and ID deduplication
 scripts/extract.py        streaming extraction and per-month caches
 scripts/policy.py         normalization, sentiment, relevance, snippets
 scripts/catalog.py        curated descriptions, URL renames, categories
