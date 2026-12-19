@@ -239,15 +239,26 @@ def main():
           'month_stats':[months[m] for m in sorted(months)],'skipped_months':skipped,
           'topup_comments':len(topups),'categories':CATEGORIES,
           'score_formula':'months + 0.5 × log2(1 + authors) + 2 × (strong recommendations / recommending comments)',
-          'source':{'name':'open-index/hacker-news','url':'https://huggingface.co/datasets/open-index/hacker-news',
+          'source':{'name':'open-index/hacker-news + adhikasp/hackernews',
+                    'url':'https://huggingface.co/datasets/open-index/hacker-news',
                     'license':'ODC-By 1.0','license_url':'https://opendatacommons.org/licenses/by/1-0/',
-                    'origin':'https://news.ycombinator.com/','inspiration':'https://hackertube.org/'},
+                    'origin':'https://news.ycombinator.com/','inspiration':'https://hackertube.org/',
+                    'datasets':[
+                        {'name':'open-index/hacker-news',
+                         'url':'https://huggingface.co/datasets/open-index/hacker-news',
+                         'license':'ODC-By 1.0',
+                         'coverage':'through 2026-08-21'},
+                        {'name':'adhikasp/hackernews',
+                         'url':'https://huggingface.co/datasets/adhikasp/hackernews',
+                         'license':'ODC-By',
+                         'coverage':'from 2026-08-22'}]},
           'method_version':'1.1','minimum_authors':3,
           'notes':['Counts are heuristic recommendations, including neutral non-negative mentions.',
                    'Self-promotion and mostly negative link contexts do not contribute to score.',
                    'First/last seen and activity counts refer to qualifying recommendations.',
                    'Product aliases and matching repository homepages are merged before counting; secondary links are retained.',
-                   'The date range reflects loaded data, not a guarantee that every comment was captured.']}
+                   'The date range reflects loaded data, not a guarantee that every comment was captured.',
+                   'Coverage through 2026-08-21 comes from open-index/hacker-news; 2026-08-22 onward comes from adhikasp/hackernews (ODC-By), with comment IDs deduplicated across the boundary.']}
     # Keep a compact list payload; a separate ID file is unnecessary for a static build.
     write_json(OUT/'tools.json',tools)
     write_json(OUT/'meta.json',meta)

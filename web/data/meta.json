@@ -1,12 +1,12 @@
 {
-  "build_id": "a9cefb3217b7c3ba",
-  "generated_at": "2026-11-01T21:53:17.974566+00:00",
+  "build_id": "84e1ec46354dd577",
+  "generated_at": "2026-12-19T20:09:25.510956+00:00",
   "tools_listed": 600,
-  "comments_scanned": 13623530,
-  "comments_with_links": 1445276,
+  "comments_scanned": 15007114,
+  "comments_with_links": 1558618,
   "date_range": {
     "start": "2023-01-01",
-    "end": "2026-08-21"
+    "end": "2026-12-18"
   },
   "months_processed": [
     "2023-01",
@@ -52,7 +52,11 @@
     "2026-05",
     "2026-06",
     "2026-07",
-    "2026-08"
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11",
+    "2026-12"
   ],
   "month_stats": [
     {
@@ -63,7 +67,7 @@
       "last": "2023-01-31",
       "fingerprint": {
         "size": 107325939,
-        "mtime_ns": 1793568016668910560,
+        "mtime_ns": 1797710380465464094,
         "version": 3
       }
     },
@@ -75,7 +79,7 @@
       "last": "2023-02-28",
       "fingerprint": {
         "size": 98342523,
-        "mtime_ns": 1793568022614592178,
+        "mtime_ns": 1797710381341510004,
         "version": 3
       }
     },
@@ -87,7 +91,7 @@
       "last": "2023-03-31",
       "fingerprint": {
         "size": 106836122,
-        "mtime_ns": 1793568029115844598,
+        "mtime_ns": 1797710382249556328,
         "version": 3
       }
     },
@@ -99,7 +103,7 @@
       "last": "2023-04-30",
       "fingerprint": {
         "size": 96481553,
-        "mtime_ns": 1793568040664918917,
+        "mtime_ns": 1797710383297608094,
         "version": 3
       }
     },
@@ -111,7 +115,7 @@
       "last": "2023-05-31",
       "fingerprint": {
         "size": 97625160,
-        "mtime_ns": 1793568046946600265,
+        "mtime_ns": 1797710383645624897,
         "version": 3
       }
     },
@@ -123,7 +127,7 @@
       "last": "2023-06-30",
       "fingerprint": {
         "size": 101335024,
-        "mtime_ns": 1793568053560839375,
+        "mtime_ns": 1797710384501665491,
         "version": 3
       }
     },
@@ -135,7 +139,7 @@
       "last": "2023-07-31",
       "fingerprint": {
         "size": 105840738,
-        "mtime_ns": 1793568060598537200,
+        "mtime_ns": 1797710385521712483,
         "version": 3
       }
     },
@@ -147,7 +151,7 @@
       "last": "2023-08-31",
       "fingerprint": {
         "size": 103234083,
-        "mtime_ns": 1793568067929251413,
+        "mtime_ns": 1797710386581759762,
         "version": 3
       }
     },
@@ -159,7 +163,7 @@
       "last": "2023-09-30",
       "fingerprint": {
         "size": 96089585,
-        "mtime_ns": 1793568074538187089,
+        "mtime_ns": 1797710386969776823,
         "version": 3
       }
     },
@@ -171,7 +175,7 @@
       "last": "2023-10-31",
       "fingerprint": {
         "size": 96016375,
-        "mtime_ns": 1793568080871594684,
+        "mtime_ns": 1797710387977819828,
         "version": 3
       }
     },
@@ -183,7 +187,7 @@
       "last": "2023-11-30",
       "fingerprint": {
         "size": 94837929,
-        "mtime_ns": 1793568087545434400,
+        "mtime_ns": 1797710389185869529,
         "version": 3
       }
     },
@@ -195,7 +199,7 @@
       "last": "2023-12-31",
       "fingerprint": {
         "size": 76865875,
-        "mtime_ns": 1793568093756842442,
+        "mtime_ns": 1797710389765892755,
         "version": 3
       }
     },
@@ -207,7 +211,7 @@
       "last": "2024-01-31",
       "fingerprint": {
         "size": 54628644,
-        "mtime_ns": 1793568102607962845,
+        "mtime_ns": 1797710390825934190,
         "version": 3
       }
     },
@@ -219,7 +223,7 @@
       "last": "2024-02-29",
       "fingerprint": {
         "size": 49674319,
-        "mtime_ns": 1793568108087596486,
+        "mtime_ns": 1797710391077943881,
         "version": 3
       }
     },
@@ -231,7 +235,7 @@
       "last": "2024-03-31",
       "fingerprint": {
         "size": 46960585,
-        "mtime_ns": 1793568113053801627,
+        "mtime_ns": 1797710391433957276,
         "version": 3
       }
     },
@@ -243,7 +247,7 @@
       "last": "2024-04-30",
       "fingerprint": {
         "size": 45760507,
-        "mtime_ns": 1793568117878548363,
+        "mtime_ns": 1797710391645965252,
         "version": 3
       }
     },
@@ -255,7 +259,7 @@
       "last": "2024-05-31",
       "fingerprint": {
         "size": 45540598,
-        "mtime_ns": 1793568122271659357,
+        "mtime_ns": 1797710392345991193,
         "version": 3
       }
     },
@@ -267,7 +271,7 @@
       "last": "2024-06-30",
       "fingerprint": {
         "size": 43077349,
-        "mtime_ns": 1793568127294607677,
+        "mtime_ns": 1797710392874010451,
         "version": 3
       }
     },
@@ -279,7 +283,7 @@
       "last": "2024-07-31",
       "fingerprint": {
         "size": 40211898,
-        "mtime_ns": 1793568132167135355,
+        "mtime_ns": 1797710393450030977,
         "version": 3
       }
     },
@@ -291,7 +295,7 @@
       "last": "2024-08-31",
       "fingerprint": {
         "size": 41423391,
-        "mtime_ns": 1793568136556996836,
+        "mtime_ns": 1797710394046052003,
         "version": 3
       }
     },
@@ -303,7 +307,7 @@
       "last": "2024-09-30",
       "fingerprint": {
         "size": 41170033,
-        "mtime_ns": 1793568141535214849,
+        "mtime_ns": 1797710394346062285,
         "version": 3
       }
     },
@@ -315,7 +319,7 @@
       "last": "2024-10-31",
       "fingerprint": {
         "size": 43546324,
-        "mtime_ns": 1793568145698702741,
+        "mtime_ns": 1797710394582070373,
         "version": 3
       }
     },
@@ -327,7 +331,7 @@
       "last": "2024-11-30",
       "fingerprint": {
         "size": 38396249,
-        "mtime_ns": 1793568150177922507,
+        "mtime_ns": 1797710394818078462,
         "version": 3
       }
     },
@@ -339,7 +343,7 @@
       "last": "2024-12-31",
       "fingerprint": {
         "size": 39748515,
-        "mtime_ns": 1793568154556205120,
+        "mtime_ns": 1797710395458099919,
         "version": 3
       }
     },
@@ -351,7 +355,7 @@
       "last": "2025-01-31",
       "fingerprint": {
         "size": 46770830,
-        "mtime_ns": 1793568159434758191,
+        "mtime_ns": 1797710396006118127,
         "version": 3
       }
     },
@@ -363,7 +367,7 @@
       "last": "2025-02-28",
       "fingerprint": {
         "size": 45154997,
-        "mtime_ns": 1793568164355609065,
+        "mtime_ns": 1797710396594137065,
         "version": 3
       }
     },
@@ -375,7 +379,7 @@
       "last": "2025-03-31",
       "fingerprint": {
         "size": 45965967,
-        "mtime_ns": 1793568168623544578,
+        "mtime_ns": 1797710397146154703,
         "version": 3
       }
     },
@@ -387,7 +391,7 @@
       "last": "2025-04-30",
       "fingerprint": {
         "size": 44487865,
-        "mtime_ns": 1793568172986295183,
+        "mtime_ns": 1797710397482165196,
         "version": 3
       }
     },
@@ -399,7 +403,7 @@
       "last": "2025-05-31",
       "fingerprint": {
         "size": 42432428,
-        "mtime_ns": 1793568178371984611,
+        "mtime_ns": 1797710398122185067,
         "version": 3
       }
     },
@@ -411,7 +415,7 @@
       "last": "2025-06-30",
       "fingerprint": {
         "size": 40244707,
-        "mtime_ns": 1793568182270060038,
+        "mtime_ns": 1797710398334191486,
         "version": 3
       }
     },
@@ -423,7 +427,7 @@
       "last": "2025-07-31",
       "fingerprint": {
         "size": 46613161,
-        "mtime_ns": 1793568186931113629,
+        "mtime_ns": 1797710398878207955,
         "version": 3
       }
     },
@@ -435,7 +439,7 @@
       "last": "2025-08-31",
       "fingerprint": {
         "size": 48616696,
-        "mtime_ns": 1793568191651689034,
+        "mtime_ns": 1797710399118215114,
         "version": 3
       }
     },
@@ -447,7 +451,7 @@
       "last": "2025-09-30",
       "fingerprint": {
         "size": 49090162,
-        "mtime_ns": 1793568197414610864,
+        "mtime_ns": 1797710399350221924,
         "version": 3
       }
     },
@@ -459,7 +463,7 @@
       "last": "2025-10-31",
       "fingerprint": {
         "size": 49497686,
-        "mtime_ns": 1793568202680882831,
+        "mtime_ns": 1797710399682231670,
         "version": 3
       }
     },
@@ -471,7 +475,7 @@
       "last": "2025-11-30",
       "fingerprint": {
         "size": 46520346,
-        "mtime_ns": 1793568207058126649,
+        "mtime_ns": 1797710400334250510,
         "version": 3
       }
     },
@@ -483,7 +487,7 @@
       "last": "2025-12-31",
       "fingerprint": {
         "size": 57302489,
-        "mtime_ns": 1793568214120567386,
+        "mtime_ns": 1797710400610258364,
         "version": 3
       }
     },
@@ -495,7 +499,7 @@
       "last": "2026-01-31",
       "fingerprint": {
         "size": 101771492,
-        "mtime_ns": 1793568221544678267,
+        "mtime_ns": 1797710401506283426,
         "version": 3
       }
     },
@@ -507,7 +511,7 @@
       "last": "2026-02-28",
       "fingerprint": {
         "size": 92692621,
-        "mtime_ns": 1793568228298046440,
+        "mtime_ns": 1797710402374307064,
         "version": 3
       }
     },
@@ -519,7 +523,7 @@
       "last": "2026-03-31",
       "fingerprint": {
         "size": 162171298,
-        "mtime_ns": 1793568237902842852,
+        "mtime_ns": 1797710403138327393,
         "version": 3
       }
     },
@@ -531,7 +535,7 @@
       "last": "2026-04-30",
       "fingerprint": {
         "size": 147432870,
-        "mtime_ns": 1793568246388617679,
+        "mtime_ns": 1797710404246355943,
         "version": 3
       }
     },
@@ -543,7 +547,7 @@
       "last": "2026-05-31",
       "fingerprint": {
         "size": 148476358,
-        "mtime_ns": 1793568254513093820,
+        "mtime_ns": 1797710405246380911,
         "version": 3
       }
     },
@@ -555,7 +559,7 @@
       "last": "2026-06-30",
       "fingerprint": {
         "size": 151615757,
-        "mtime_ns": 1793568263443667846,
+        "mtime_ns": 1797710406046400391,
         "version": 3
       }
     },
@@ -567,19 +571,67 @@
       "last": "2026-07-31",
       "fingerprint": {
         "size": 150071886,
-        "mtime_ns": 1793568272381616605,
+        "mtime_ns": 1797710407630437404,
         "version": 3
       }
     },
     {
       "month": "2026-08",
-      "comments_scanned": 235150,
-      "comments_with_links": 20969,
+      "comments_scanned": 342085,
+      "comments_with_links": 29856,
       "first": "2026-08-01",
-      "last": "2026-08-21",
+      "last": "2026-08-31",
       "fingerprint": {
-        "size": 103240376,
-        "mtime_ns": 1793568279318343861,
+        "size": 76496211,
+        "mtime_ns": 1797710464499061430,
+        "version": 3
+      }
+    },
+    {
+      "month": "2026-09",
+      "comments_scanned": 355557,
+      "comments_with_links": 29310,
+      "first": "2026-09-01",
+      "last": "2026-09-30",
+      "fingerprint": {
+        "size": 79800331,
+        "mtime_ns": 1797710465147064249,
+        "version": 3
+      }
+    },
+    {
+      "month": "2026-10",
+      "comments_scanned": 359665,
+      "comments_with_links": 29746,
+      "first": "2026-10-01",
+      "last": "2026-10-31",
+      "fingerprint": {
+        "size": 78428903,
+        "mtime_ns": 1797710465795067009,
+        "version": 3
+      }
+    },
+    {
+      "month": "2026-11",
+      "comments_scanned": 342624,
+      "comments_with_links": 27536,
+      "first": "2026-11-01",
+      "last": "2026-11-30",
+      "fingerprint": {
+        "size": 74154663,
+        "mtime_ns": 1797710466383069472,
+        "version": 3
+      }
+    },
+    {
+      "month": "2026-12",
+      "comments_scanned": 218803,
+      "comments_with_links": 17863,
+      "first": "2026-12-01",
+      "last": "2026-12-18",
+      "fingerprint": {
+        "size": 48060957,
+        "mtime_ns": 1797710466851071415,
         "version": 3
       }
     }
@@ -602,12 +654,26 @@
   ],
   "score_formula": "months + 0.5 × log2(1 + authors) + 2 × (strong recommendations / recommending comments)",
   "source": {
-    "name": "open-index/hacker-news",
+    "name": "open-index/hacker-news + adhikasp/hackernews",
     "url": "https://huggingface.co/datasets/open-index/hacker-news",
     "license": "ODC-By 1.0",
     "license_url": "https://opendatacommons.org/licenses/by/1-0/",
     "origin": "https://news.ycombinator.com/",
-    "inspiration": "https://hackertube.org/"
+    "inspiration": "https://hackertube.org/",
+    "datasets": [
+      {
+        "name": "open-index/hacker-news",
+        "url": "https://huggingface.co/datasets/open-index/hacker-news",
+        "license": "ODC-By 1.0",
+        "coverage": "through 2026-08-21"
+      },
+      {
+        "name": "adhikasp/hackernews",
+        "url": "https://huggingface.co/datasets/adhikasp/hackernews",
+        "license": "ODC-By",
+        "coverage": "from 2026-08-22"
+      }
+    ]
   },
   "method_version": "1.1",
   "minimum_authors": 3,
@@ -616,6 +682,7 @@
     "Self-promotion and mostly negative link contexts do not contribute to score.",
     "First/last seen and activity counts refer to qualifying recommendations.",
     "Product aliases and matching repository homepages are merged before counting; secondary links are retained.",
-    "The date range reflects loaded data, not a guarantee that every comment was captured."
+    "The date range reflects loaded data, not a guarantee that every comment was captured.",
+    "Coverage through 2026-08-21 comes from open-index/hacker-news; 2026-08-22 onward comes from adhikasp/hackernews (ODC-By), with comment IDs deduplicated across the boundary."
   ]
 }

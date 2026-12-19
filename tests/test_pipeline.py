@@ -1,4 +1,5 @@
 """Policy and incremental-extraction regressions using small synthetic fixtures."""
+from datetime import date
 import json
 from pathlib import Path
 import sys
@@ -11,6 +12,7 @@ import duckdb
 from build import aggregate, consume, fresh_stats
 from collections import defaultdict
 from extract import extract_month, parse_comment
+from ingest_hn import flag_int, ingest, utc_from_adhikasp
 from policy import canonical, is_relevant, signal, snippet
 from merge import product_map, product_url
 
@@ -199,6 +201,82 @@ class SignalTests(unittest.TestCase):
             self.assertEqual(first,second); self.assertEqual(first['comments_scanned'],2); self.assertEqual(first['comments_with_links'],1)
             self.assertEqual(target.stat().st_mtime_ns,stamp)
             conn.close()
+
+
+def write_parquet(conn, sql, path):
+    conn.execute(f"COPY ({sql}) TO '{path}' (FORMAT PARQUET)")
+
+
+class AdhikaspIngestTests(unittest.TestCase):
+    def test_utc_shift_and_boolean_flags(self):
+        self.assertEqual(str(utc_from_adhikasp('2026-08-22 07:00:00')), '2026-08-22 00:00:00')
+        self.assertEqual(str(utc_from_adhikasp('2026-08-22 06:59:59')), '2026-08-21 23:59:59')
+        self.assertEqual(flag_int(True), 1)
+        self.assertEqual(flag_int(False), 0)
+        self.assertEqual(flag_int(None), 0)
+
+    def test_august_cutoff_dedup_and_month_spill(self):
+        (ROOT/'data/cache').mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=ROOT/'data/cache') as directory:
+            folder = Path(directory)
+            open_index = folder/'open-index'; adhikasp = folder/'adhikasp'; raw = folder/'raw'
+            open_index.mkdir(); adhikasp.mkdir(); raw.mkdir()
+            conn = duckdb.connect(); conn.execute("SET TimeZone='UTC'")
+            write_parquet(conn, '''
+                SELECT * FROM (VALUES
+                  (1, 0, 2, 'alice', TIMESTAMPTZ '2026-08-21 23:59:48+00', 'I use https://ollama.com', 0),
+                  (2, 0, 2, 'bob', TIMESTAMPTZ '2026-08-01 00:00:06+00', 'No links here', 0)
+                ) t(id, deleted, type, "by", time, text, dead)
+            ''', open_index/'2026-08.parquet')
+            write_parquet(conn, '''
+                SELECT * FROM (VALUES
+                  (1, TIMESTAMP '2026-08-22 06:59:48', 'alice', 'I use https://ollama.com', 'comment', NULL, NULL),
+                  (3, TIMESTAMP '2026-08-22 06:59:59', 'carol', 'Still 21 Aug UTC https://ollama.com', 'comment', NULL, NULL),
+                  (4, TIMESTAMP '2026-08-22 07:00:00', 'dana', 'Cutoff https://ollama.com', 'comment', TRUE, NULL),
+                  (5, TIMESTAMP '2026-08-22 07:00:01', 'erin', 'Live https://ollama.com', 'comment', NULL, FALSE),
+                  (6, TIMESTAMP '2026-08-31 23:00:00', 'frank', 'A story', 'story', NULL, NULL)
+                ) t(id, time, "by", text, type, deleted, dead)
+            ''', adhikasp/'2026-08.parquet')
+            write_parquet(conn, '''
+                SELECT * FROM (VALUES
+                  (7, TIMESTAMP '2026-09-01 03:00:00', 'gina', 'UTC 31 Aug https://ollama.com', 'comment', NULL, TRUE),
+                  (8, TIMESTAMP '2026-09-01 07:00:00', 'hank', 'UTC 1 Sep https://ollama.com', 'comment', FALSE, FALSE),
+                  (4, TIMESTAMP '2026-08-22 07:00:00', 'dana', 'Duplicate id https://ollama.com', 'comment', NULL, NULL)
+                ) t(id, time, "by", text, type, deleted, dead)
+            ''', adhikasp/'2026-09.parquet')
+            conn.close()
+
+            ingest(open_index, adhikasp, raw, end=date(2026, 9, 1))
+            conn = duckdb.connect(); conn.execute("SET TimeZone='UTC'")
+            august = conn.execute(f'''
+                SELECT id, time::VARCHAR, type, deleted, dead, "by"
+                FROM read_parquet('{raw / "2026-08.parquet"}')
+                ORDER BY id
+            ''').fetchall()
+            september = conn.execute(f'''
+                SELECT id, time::VARCHAR, type, deleted, dead
+                FROM read_parquet('{raw / "2026-09.parquet"}')
+                ORDER BY id
+            ''').fetchall()
+            extracted = extract_month(conn, raw/'2026-08.parquet', folder)
+            conn.close()
+
+        self.assertEqual([row[0] for row in august], [1, 2, 4, 5, 6, 7])
+        by_id = {row[0]: row for row in august}
+        self.assertEqual(by_id[1][1], '2026-08-21 23:59:48')
+        self.assertEqual(by_id[1][5], 'alice')
+        self.assertEqual(by_id[4][1], '2026-08-22 00:00:00')
+        self.assertEqual((by_id[4][2], by_id[4][3], by_id[4][4]), (2, 1, 0))
+        self.assertEqual((by_id[5][3], by_id[5][4]), (0, 0))
+        self.assertEqual(by_id[6][2], 1)
+        self.assertEqual(by_id[7][1], '2026-08-31 20:00:00')
+        self.assertEqual((by_id[7][3], by_id[7][4]), (0, 1))
+        self.assertEqual([row[0] for row in september], [8])
+        self.assertEqual(september[0][1], '2026-09-01 00:00:00')
+        self.assertEqual(extracted['first'], '2026-08-01')
+        self.assertEqual(extracted['last'], '2026-08-31')
+        self.assertEqual(extracted['comments_scanned'], 5)
+        self.assertEqual(extracted['comments_with_links'], 2)
 
 
 if __name__=='__main__':
